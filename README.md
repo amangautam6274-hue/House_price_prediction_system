@@ -124,4 +124,5 @@ Python, NumPy, pandas, Matplotlib, seaborn, scikit-learn
 
 ## Author
 
-Abhirup Dhara
+Aman Gautam
+IIT Patna
