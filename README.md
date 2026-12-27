@@ -78,32 +78,6 @@ Selected parameters: `learning_rate=0.05`, `max_leaf_nodes=63`, `min_samples_lea
 | **HistGradientBoosting (final)** | **Test** | **47,886** | **31,822** | **0.825** |
 
 The final model overfits moderately (test RMSE is 17% above train RMSE), but its test RMSE is close to the CV estimate, so the CV score was a reliable guide.
-
-## Repository structure
-
-```
-.
-├── Housing_before_preprocessing.ipynb     # Exploratory data analysis
-├── Preprocessing_modelBuilding.ipynb      # Preprocessing, training, tuning, evaluation
-├── House_Price_Pipeline_Explained.pdf     # Full walkthrough of the pipeline
-├── housing.csv                            # Dataset (add this yourself)
-└── README.md
-```
-
-## How to run
-
-1. Install the dependencies (`root_mean_squared_error` needs scikit-learn 1.4 or later):
-
-   ```bash
-   pip install numpy pandas matplotlib seaborn "scikit-learn>=1.4" jupyter
-   ```
-
-2. Get `housing.csv`. The notebooks read it from `/content/housing.csv`, the Google Colab path. To run locally, change that line to `pd.read_csv('housing.csv')`.
-
-3. Run `Housing_before_preprocessing.ipynb` for the analysis, then `Preprocessing_modelBuilding.ipynb` for the models. Each notebook loads the data itself, so they can also be run separately.
-
-Tree-model scores can shift slightly between runs because no `random_state` is set on the models.
-
 ## Known limitations
 
 - `total_bedrooms` is filled with the full-dataset median **before** the split, so a trace of test data reaches training. The pipeline's own imputer makes this step unnecessary.
